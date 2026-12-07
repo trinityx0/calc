@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TactileCalc — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="271d04382ebb9f39===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#39FF14',
+        'dark-on-primary': '#041A00',
+        'dark-primary-container': '#24D613',
+        'dark-on-primary-container': '#021200',
+        'dark-secondary': '#24D613',
+        'dark-on-secondary': '#031400',
+        'dark-secondary-container': '#1FA811',
+        'dark-on-secondary-container': '#020F00',
+        'dark-tertiary': '#80FF66',
+        'dark-on-tertiary': '#041A00',
+        'dark-error': '#FF5468',
+        'dark-on-error': '#260006',
+        'dark-background': '#060807',
+        'dark-on-background': '#E8FFE4',
+        'dark-surface': '#060807',
+        'dark-surface-dim': '#030403',
+        'dark-surface-bright': '#1D261E',
+        'dark-surface-container-lowest': '#040504',
+        'dark-surface-container-low': '#0B0F0C',
+        'dark-surface-container': '#101612',
+        'dark-surface-container-high': '#17201A',
+        'dark-surface-container-highest': '#202B23',
+        'dark-on-surface': '#E8FFE4',
+        'dark-surface-variant': '#1D261E',
+        'dark-on-surface-variant': '#94B890',
+        'dark-outline': '#6E8F6B',
+        'dark-outline-variant': '#223024',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'key-press': '60ms',
+        'result-pop': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'result-pop': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'result-pop': 'cubic-bezier(0.2, 0.9, 0.3, 1.2)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .keycap-preview {
+      transition: transform 60ms ease-out, box-shadow 60ms ease-out, border-radius 180ms ease-out, background-color 180ms ease-out;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .keycap-preview:active {
+      transform: translateY(4px);
+    }
+
+    .num-3d {
+      text-shadow:
+        0 -1px 0 rgba(57, 255, 20, 0.55),
+        0 1px 0 #070D08,
+        0 2px 0 #030604,
+        0 4px 8px rgba(57, 255, 20, 0.28);
+    }
+    .num-3d-on-color {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .display-well {
+      box-shadow:
+        inset 0 6px 14px rgba(0, 0, 0, 0.78),
+        inset 0 2px 4px rgba(0, 0, 0, 0.6),
+        inset 0 -1px 0 rgba(57, 255, 20, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col gap-gutter-lg p-page-margin pb-gutter-xl">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-md pt-gutter-xs pb-gutter-xs">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../calculator/Calculator.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to calculator" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant shadow-sm active:translate-y-0.5 transition-transform duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Settings</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Theme &amp; tactile preferences</p>
+        </div>
+      </div>
+
+      <span id="saved-pill" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-primary font-label text-label-sm opacity-0 transition-opacity" data-design-text-token="label-sm">Saved</span>
+    </header>
+
+    <!-- Live 3D Keycap Theme Preview -->
+    <section aria-label="Live theme preview" class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Live 3D preview</h2>
+        <span id="preview-theme-name" class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Neon Green · Black</span>
+      </div>
+
+      <div id="preview-stage" class="display-well rounded-xl border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md transition-colors" style="background-color: #0B0F0C;">
+        <div class="flex items-center justify-between">
+          <span id="preview-expr" class="font-mono text-mono-sm tabular-nums" style="color: #94B890;" data-design-text-token="mono-sm">7 + 3</span>
+          <span id="preview-result" class="font-display text-display-md-mobile tabular-nums" style="color: #39FF14;" data-design-text-token="display-md-mobile">10</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <button id="prev-key-num" type="button" class="keycap-preview py-gutter-md flex items-center justify-center font-display text-display-md-mobile" style="background: radial-gradient(circle at 32% 26%, #2F4032 0%, #131A14 48%, #040605 100%); color: #E8FFE4; border-radius: 9999px; box-shadow: inset 0 2px 4px rgba(128,255,102,0.22), 0 8px 14px rgba(0,0,0,0.78);">
+            <span class="num-3d" data-design-text-token="display-md-mobile">7</span>
+          </button>
+
+          <button id="prev-key-op" type="button" class="keycap-preview py-gutter-md flex items-center justify-center font-headline text-headline-lg" style="background: radial-gradient(circle at 32% 26%, #7BFF5C 0%, #24D613 48%, #0A4D04 100%); color: #020F00; border-radius: 9999px; box-shadow: inset 0 3px 6px rgba(255,255,255,0.45), 0 8px 18px rgba(36,214,19,0.34);">
+            <span data-design-text-token="headline-lg">+</span>
+          </button>
+
+          <button id="prev-key-eq" type="button" class="keycap-preview py-gutter-md flex items-center justify-center font-headline text-headline-lg" style="background: radial-gradient(circle at 32% 26%, #B4FFA3 0%, #39FF14 48%, #107A00 100%); color: #041A00; border-radius: 9999px; box-shadow: inset 0 3px 6px rgba(255,255,255,0.6), 0 10px 24px rgba(57,255,20,0.46);">
+            <span class="num-3d-on-color" data-design-text-token="headline-lg">=</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appearance & Theme Customization -->
+    <section aria-label="Theme customization" class="flex flex-col gap-gutter-md">
+      <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Theme customization</h2>
+
+      <div class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Surface Mode -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Surface mode</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-mode="dark" aria-pressed="true" class="mode-btn flex items-center justify-center gap-gutter-sm py-gutter-sm px-gutter-md rounded border-2 border-dark-primary bg-dark-surface-container-low text-dark-on-surface transition-colors">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">dark_mode</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Obsidian Black</span>
+            </button>
+            <button type="button" data-mode="light" aria-pressed="false" class="mode-btn flex items-center justify-center gap-gutter-sm py-gutter-sm px-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface-variant transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Ceramic Light</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Keycap Color Palette -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Keycap palette</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-palette="neon" aria-pressed="true" class="palette-btn flex items-center gap-gutter-sm p-gutter-sm rounded border-2 border-dark-primary bg-dark-surface-container-low text-left transition-colors">
+              <span class="flex items-center -space-x-1 shrink-0">
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #39FF14;"></span>
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #060807;"></span>
+              </span>
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Neon Green</span>
+            </button>
+
+            <button type="button" data-palette="cobalt" aria-pressed="false" class="palette-btn flex items-center gap-gutter-sm p-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest text-left transition-colors">
+              <span class="flex items-center -space-x-1 shrink-0">
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #004AC6;"></span>
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #FE932C;"></span>
+              </span>
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Cobalt &amp; Amber</span>
+            </button>
+
+            <button type="button" data-palette="emerald" aria-pressed="false" class="palette-btn flex items-center gap-gutter-sm p-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest text-left transition-colors">
+              <span class="flex items-center -space-x-1 shrink-0">
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #15803D;"></span>
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #FB7185;"></span>
+              </span>
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Pine &amp; Coral</span>
+            </button>
+
+            <button type="button" data-palette="crimson" aria-pressed="false" class="palette-btn flex items-center gap-gutter-sm p-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest text-left transition-colors">
+              <span class="flex items-center -space-x-1 shrink-0">
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #BE123C;"></span>
+                <span class="w-4 h-4 rounded-full border border-dark-surface-container-lowest" style="background-color: #F59E0B;"></span>
+              </span>
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Crimson &amp; Gold</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Keycap Shape -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">3D keycap shape</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-shape="pill" aria-pressed="true" class="shape-btn py-gutter-sm px-gutter-sm rounded border-2 border-dark-primary bg-dark-surface-container-low font-body text-body-md text-dark-on-surface text-center transition-colors">
+              <span data-design-text-token="body-md">Sphere</span>
+            </button>
+            <button type="button" data-shape="squircle" aria-pressed="false" class="shape-btn py-gutter-sm px-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-body text-body-md text-dark-on-surface-variant text-center transition-colors">
+              <span data-design-text-token="body-md">Squircle</span>
+            </button>
+            <button type="button" data-shape="block" aria-pressed="false" class="shape-btn py-gutter-sm px-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-body text-body-md text-dark-on-surface-variant text-center transition-colors">
+              <span data-design-text-token="body-md">Block</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sound & Tactile Feedback -->
+    <section aria-label="Sound and tactile feedback" class="flex flex-col gap-gutter-md">
+      <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Sound &amp; motion</h2>
+
+      <ul data-component-id="list-with-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant divide-y divide-dark-outline-variant">
+        <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">volume_up</span>
+            <div>
+              <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Tactile key sound</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Synthesized click on every tap</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle tactile key sound" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-dark-primary transition-colors p-0.5">
+            <span class="toggle-knob pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary shadow-sm transform translate-x-5 transition-transform"></span>
+          </button>
+        </li>
+
+        <li class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">graphic_eq</span>
+            <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Sound profile</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-sound="mechanical" aria-pressed="true" class="sound-btn py-gutter-xs px-gutter-sm rounded border-2 border-dark-primary bg-dark-surface-container-low font-label text-label-sm text-dark-on-surface">
+              <span data-design-text-token="label-sm">Mechanical</span>
+            </button>
+            <button type="button" data-sound="marimba" aria-pressed="false" class="sound-btn py-gutter-xs px-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-sm text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm">Marimba</span>
+            </button>
+            <button type="button" data-sound="glass" aria-pressed="false" class="sound-btn py-gutter-xs px-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-sm text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm">Glass tap</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">animation</span>
+            <div>
+              <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Result pop animation</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Spring bounce when pressing =</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle result pop animation" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-dark-primary transition-colors p-0.5">
+            <span class="toggle-knob pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary shadow-sm transform translate-x-5 transition-transform"></span>
+          </button>
+        </li>
+
+        <li>
+          <a href="../gyro-tilt/GyroTilt.html" class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-low transition-colors">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">screen_rotation</span>
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Gyroscope tilt mode</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Configure 3D motion &amp; gravity</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Display & History -->
+    <section aria-label="Display and history" class="flex flex-col gap-gutter-md">
+      <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Display &amp; history</h2>
+
+      <ul data-component-id="list-with-trailing-action-2" data-component-type="list" data-component-variant="with-trailing-action" class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant divide-y divide-dark-outline-variant">
+        <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div>
+            <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Comma grouping</p>
+            <p class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Format 1300 as 1,300</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle comma grouping" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-dark-primary transition-colors p-0.5">
+            <span class="toggle-knob pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary shadow-sm transform translate-x-5 transition-transform"></span>
+          </button>
+        </li>
+
+        <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div>
+            <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Save calculation history</p>
+            <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Keep recent expressions in drawer</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle save calculation history" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-dark-primary transition-colors p-0.5">
+            <span class="toggle-knob pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary shadow-sm transform translate-x-5 transition-transform"></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Isolated Reset Action -->
+    <footer class="pt-gutter-sm flex justify-center">
+      <button id="reset-theme-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full text-dark-error hover:bg-dark-surface-container-low font-label text-label-sm transition-colors">
+        <span data-design-text-token="label-sm">Reset to default theme</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const palettes = {
+        neon: { name: 'Neon Green', eqBg: '#39FF14', eqText: '#041A00', eqShadow: '#107A00', opBg: '#24D613', opText: '#020F00', opShadow: '#0A4D04' },
+        cobalt: { name: 'Cobalt & Amber', eqBg: '#004AC6', eqText: '#FFFFFF', eqShadow: '#002A78', opBg: '#FE932C', opText: '#663500', opShadow: '#B56100' },
+        emerald: { name: 'Pine & Coral', eqBg: '#15803D', eqText: '#FFFFFF', eqShadow: '#0F4D25', opBg: '#FB7185', opText: '#4C0519', opShadow: '#BE123C' },
+        terracotta: { name: 'Terracotta', eqBg: '#C2410C', eqText: '#FFFFFF', eqShadow: '#7C2D12', opBg: '#0F766E', opText: '#FFFFFF', opShadow: '#115E59' },
+        crimson: { name: 'Crimson & Gold', eqBg: '#BE123C', eqText: '#FFFFFF', eqShadow: '#881337', opBg: '#F59E0B', opText: '#451A03', opShadow: '#B45309' }
+      };
+
+      const shapes = {
+        block: '10px',
+        squircle: '18px',
+        pill: '9999px'
+      };
+
+      let state = {
+        mode: 'dark',
+        palette: 'neon',
+        shape: 'pill',
+        sound: 'mechanical'
+      };
+
+      const previewStage = document.getElementById('preview-stage');
+      const previewExpr = document.getElementById('preview-expr');
+      const previewResult = document.getElementById('preview-result');
+      const previewThemeName = document.getElementById('preview-theme-name');
+      const prevKeyNum = document.getElementById('prev-key-num');
+      const prevKeyOp = document.getElementById('prev-key-op');
+      const prevKeyEq = document.getElementById('prev-key-eq');
+      const savedPill = document.getElementById('saved-pill');
+
+      let audioCtx = null;
+      function playSampleSound(profile) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (profile === 'marimba') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(518, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        } else if (profile === 'glass') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1180, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.05);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.032);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        }
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      function flashSaved() {
+        savedPill.classList.remove('opacity-0');
+        clearTimeout(flashSaved._t);
+        flashSaved._t = setTimeout(() => savedPill.classList.add('opacity-0'), 1100);
+      }
+
+      function updatePreview() {
+        const p = palettes[state.palette];
+        const r = shapes[state.shape];
+        const isDark = state.mode === 'dark';
+
+        previewStage.style.backgroundColor = isDark ? '#0B0F0C' : '#ECEEF1';
+        previewExpr.style.color = isDark ? '#94B890' : '#434655';
+        previewResult.style.color = isDark ? '#39FF14' : '#191C1E';
+
+        prevKeyNum.style.background = isDark
+          ? 'radial-gradient(circle at 32% 26%, #2F4032 0%, #131A14 48%, #040605 100%)'
+          : '#FFFFFF';
+        prevKeyNum.style.color = isDark ? '#E8FFE4' : '#191C1E';
+        prevKeyNum.style.boxShadow = isDark
+          ? 'inset 0 2px 4px rgba(128,255,102,0.22), 0 8px 14px rgba(0,0,0,0.78)'
+          : 'inset 0 1.5px 0 rgba(255,255,255,0.95), 0 5px 0 #C3C6D7';
+        prevKeyNum.style.borderRadius = r;
+
+        prevKeyOp.style.background = p.opBg;
+        prevKeyOp.style.color = p.opText;
+        prevKeyOp.style.boxShadow = `inset 0 3px 6px rgba(255,255,255,0.45), 0 8px 18px ${p.opShadow}`;
+        prevKeyOp.style.borderRadius = r;
+
+        prevKeyEq.style.background = p.eqBg;
+        prevKeyEq.style.color = p.eqText || '#FFFFFF';
+        prevKeyEq.style.boxShadow = `inset 0 3px 6px rgba(255,255,255,0.55), 0 10px 24px ${p.eqShadow}`;
+        prevKeyEq.style.borderRadius = r;
+
+        previewThemeName.textContent = `${p.name} · ${isDark ? 'Black' : 'Light'}`;
+      }
+
+      function setActiveGroup(selector, activeEl, attr) {
+        document.querySelectorAll(selector).forEach(btn => {
+          const isTarget = btn === activeEl;
+          btn.setAttribute('aria-pressed', String(isTarget));
+          btn.classList.toggle('border-2', isTarget);
+          btn.classList.toggle('border-dark-primary', isTarget);
+          btn.classList.toggle('bg-dark-surface-container-low', isTarget);
+          btn.classList.toggle('border', !isTarget);
+          btn.classList.toggle('border-dark-outline-variant', !isTarget);
+          btn.classList.toggle('bg-dark-surface-container-lowest', !isTarget);
+        });
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          setActiveGroup('.mode-btn', btn);
+          updatePreview();
+          playSampleSound(state.sound);
+          flashSaved();
+        });
+      });
+
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.palette = btn.dataset.palette;
+          setActiveGroup('.palette-btn', btn);
+          updatePreview();
+          playSampleSound(state.sound);
+          flashSaved();
+        });
+      });
+
+      document.querySelectorAll('.shape-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shape = btn.dataset.shape;
+          setActiveGroup('.shape-btn', btn);
+          updatePreview();
+          playSampleSound(state.sound);
+          flashSaved();
+        });
+      });
+
+      document.querySelectorAll('.sound-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sound = btn.dataset.sound;
+          setActiveGroup('.sound-btn', btn);
+          playSampleSound(state.sound);
+          flashSaved();
+        });
+      });
+
+      document.querySelectorAll('.toggle-switch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          const checked = sw.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          sw.setAttribute('aria-checked', String(next));
+          sw.classList.toggle('bg-dark-primary', next);
+          sw.classList.toggle('bg-dark-surface-container-high', !next);
+          const knob = sw.querySelector('.toggle-knob');
+          knob.classList.toggle('translate-x-5', next);
+          knob.classList.toggle('translate-x-0', !next);
+          playSampleSound(state.sound);
+          flashSaved();
+        });
+      });
+
+      document.querySelectorAll('.keycap-preview').forEach(k => {
+        k.addEventListener('click', () => playSampleSound(state.sound));
+      });
+
+      document.getElementById('reset-theme-btn').addEventListener('click', () => {
+        state = { mode: 'dark', palette: 'neon', shape: 'pill', sound: 'mechanical' };
+        setActiveGroup('.mode-btn', document.querySelector('[data-mode="dark"]'));
+        setActiveGroup('.palette-btn', document.querySelector('[data-palette="neon"]'));
+        setActiveGroup('.shape-btn', document.querySelector('[data-shape="pill"]'));
+        setActiveGroup('.sound-btn', document.querySelector('[data-sound="mechanical"]'));
+        updatePreview();
+        playSampleSound(state.sound);
+        flashSaved();
+      });
+
+      updatePreview();
+    })();
+  </script>
+
+
+</body></html>

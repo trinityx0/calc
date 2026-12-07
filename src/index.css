@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", sans-serif;
+  --font-headline: "Outfit", sans-serif;
+  --font-title: "Geist", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-label: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+
+  --color-light-primary: #004AC6;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #2563EB;
+  --color-light-on-primary-container: #EEEFFF;
+  --color-light-secondary: #904D00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FE932C;
+  --color-light-on-secondary-container: #663500;
+  --color-light-tertiary: #943700;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #F7F9FC;
+  --color-light-on-background: #191C1E;
+  --color-light-surface: #F7F9FC;
+  --color-light-surface-dim: #D8DADD;
+  --color-light-surface-bright: #F7F9FC;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F4F7;
+  --color-light-surface-container: #ECEEF1;
+  --color-light-surface-container-high: #E6E8EB;
+  --color-light-surface-container-highest: #E0E3E6;
+  --color-light-on-surface: #191C1E;
+  --color-light-surface-variant: #DFE1F4;
+  --color-light-on-surface-variant: #434655;
+  --color-light-outline: #737686;
+  --color-light-outline-variant: #C3C6D7;
+
+  --color-dark-primary: #39FF14;
+  --color-dark-on-primary: #041A00;
+  --color-dark-primary-container: #24D613;
+  --color-dark-on-primary-container: #021200;
+  --color-dark-secondary: #24D613;
+  --color-dark-on-secondary: #031400;
+  --color-dark-secondary-container: #1FA811;
+  --color-dark-on-secondary-container: #020F00;
+  --color-dark-tertiary: #80FF66;
+  --color-dark-on-tertiary: #041A00;
+  --color-dark-error: #FF5468;
+  --color-dark-on-error: #260006;
+  --color-dark-background: #060807;
+  --color-dark-on-background: #E8FFE4;
+  --color-dark-surface: #060807;
+  --color-dark-surface-dim: #030403;
+  --color-dark-surface-bright: #1D261E;
+  --color-dark-surface-container-lowest: #040504;
+  --color-dark-surface-container-low: #0B0F0C;
+  --color-dark-surface-container: #101612;
+  --color-dark-surface-container-high: #17201A;
+  --color-dark-surface-container-highest: #202B23;
+  --color-dark-on-surface: #E8FFE4;
+  --color-dark-surface-variant: #1D261E;
+  --color-dark-on-surface-variant: #94B890;
+  --color-dark-outline: #6E8F6B;
+  --color-dark-outline-variant: #223024;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* 3D Perspective Keypad Deck */
+.keypad-3d-deck {
+  perspective: 950px;
+}
+
+.keypad-3d-grid {
+  transform-style: preserve-3d;
+  transition: transform 110ms ease-out;
+}
+
+.dark .keypad-3d-grid {
+  box-shadow:
+    inset 0 1.5px 0 rgba(57, 255, 20, 0.16),
+    0 10px 0 #030403,
+    0 20px 36px rgba(0, 0, 0, 0.85);
+}
+
+html:not(.dark) .keypad-3d-grid {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 10px 0 #D8DADD,
+    0 20px 36px rgba(25, 28, 30, 0.12);
+}
+
+/* 3D Spherical / Tactile Key Physics */
+.keycap-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 10px) rotateX(0deg) rotateY(0deg) scale(1);
+  transition:
+    transform 90ms cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    box-shadow 90ms ease-out,
+    border-radius 180ms ease-out;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keycap-3d:active,
+.keycap-3d.is-pressed,
+.keycap-3d.is-active-op {
+  transform: translate3d(0, 4px, 4px) scale(0.94) !important;
+}
+
+@keyframes sphereShake {
+  0%   { transform: translate3d(0, 4px, 4px) rotateX(-10deg) rotateY(10deg) scale(0.93, 1.05); }
+  22%  { transform: translate3d(-4px, -2px, 14px) rotateX(12deg) rotateY(-14deg) scale(1.06, 0.94); }
+  45%  { transform: translate3d(4px, 2px, 12px) rotateX(-8deg) rotateY(12deg) scale(0.96, 1.04); }
+  68%  { transform: translate3d(-2px, -1px, 11px) rotateX(6deg) rotateY(-6deg) scale(1.02, 0.98); }
+  100% { transform: translate3d(0, 0, 10px) rotateX(0deg) rotateY(0deg) scale(1); }
+}
+
+.is-shaking {
+  animation: sphereShake 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bold 3D Extruded Typography */
+.dark .num-3d {
+  text-shadow:
+    0 -1px 0 rgba(57, 255, 20, 0.55),
+    0 1px 0 #070D08,
+    0 2px 0 #030604,
+    0 3px 0 #000000,
+    0 5px 10px rgba(57, 255, 20, 0.28);
+}
+
+html:not(.dark) .num-3d {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95),
+    0 -0.5px 0 rgba(0, 0, 0, 0.14);
+}
+
+.dark .num-3d-display {
+  text-shadow:
+    0 0 16px rgba(57, 255, 20, 0.38),
+    0 1px 0 #0D290A,
+    0 2px 0 #071705,
+    0 3px 0 #030B02,
+    0 4px 0 #000000,
+    0 8px 16px rgba(0, 0, 0, 0.8);
+}
+
+html:not(.dark) .num-3d-display {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95),
+    0 3px 8px rgba(25, 28, 30, 0.1);
+}
+
+.num-3d-on-color {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Deeply Recessed 3D Display Well */
+.dark .display-well {
+  box-shadow:
+    inset 0 6px 16px rgba(0, 0, 0, 0.82),
+    inset 0 2px 4px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(57, 255, 20, 0.18),
+    0 1px 0 rgba(34, 48, 36, 0.85);
+}
+
+html:not(.dark) .display-well {
+  box-shadow:
+    inset 0 5px 14px rgba(25, 28, 30, 0.12),
+    inset 0 2px 4px rgba(25, 28, 30, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 0 #FFFFFF;
+}
+
+/* Gyroscope Stage */
+.gyro-stage {
+  perspective: 900px;
+}
+
+.dark .gyro-stage {
+  box-shadow:
+    inset 0 6px 18px rgba(0, 0, 0, 0.85),
+    inset 0 2px 4px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(57, 255, 20, 0.2);
+}
+
+html:not(.dark) .gyro-stage {
+  box-shadow:
+    inset 0 5px 14px rgba(25, 28, 30, 0.12),
+    inset 0 2px 4px rgba(25, 28, 30, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.gyro-plate {
+  transform-style: preserve-3d;
+  transition: transform 90ms ease-out;
+}
+
+.sphere-orb {
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, border-radius 180ms ease-out;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Springy Result Pop */
+@keyframes resultPop {
+  0% { transform: scale(0.95); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.animate-result-pop {
+  animation: resultPop 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* Keycap preview press */
+.keycap-preview {
+  transition:
+    transform 60ms ease-out,
+    box-shadow 60ms ease-out,
+    border-radius 180ms ease-out,
+    background-color 180ms ease-out;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keycap-preview:active {
+  transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-shaking,
+  .animate-result-pop {
+    animation: none !important;
+  }
+  .keycap-3d,
+  .gyro-plate,
+  .sphere-orb,
+  .keypad-3d-grid {
+    transition-duration: 0.01ms !important;
+  }
+}

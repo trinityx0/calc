@@ -1,0 +1,6 @@
+{
+  "name": "TactileCalc",
+  "description": "A tactile 3D calculator with synthesized keycap audio, gyroscope gravity physics, calculation history, and customizable keycap themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

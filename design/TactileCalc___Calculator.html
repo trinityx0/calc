@@ -1,0 +1,935 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TactileCalc — Calculator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="271d04382ebb9f39===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#39FF14',
+        'dark-on-primary': '#041A00',
+        'dark-primary-container': '#24D613',
+        'dark-on-primary-container': '#021200',
+        'dark-secondary': '#24D613',
+        'dark-on-secondary': '#031400',
+        'dark-secondary-container': '#1FA811',
+        'dark-on-secondary-container': '#020F00',
+        'dark-tertiary': '#80FF66',
+        'dark-on-tertiary': '#041A00',
+        'dark-error': '#FF5468',
+        'dark-on-error': '#260006',
+        'dark-background': '#060807',
+        'dark-on-background': '#E8FFE4',
+        'dark-surface': '#060807',
+        'dark-surface-dim': '#030403',
+        'dark-surface-bright': '#1D261E',
+        'dark-surface-container-lowest': '#040504',
+        'dark-surface-container-low': '#0B0F0C',
+        'dark-surface-container': '#101612',
+        'dark-surface-container-high': '#17201A',
+        'dark-surface-container-highest': '#202B23',
+        'dark-on-surface': '#E8FFE4',
+        'dark-surface-variant': '#1D261E',
+        'dark-on-surface-variant': '#94B890',
+        'dark-outline': '#6E8F6B',
+        'dark-outline-variant': '#223024',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'key-press': '60ms',
+        'result-pop': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'result-pop': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'result-pop': 'cubic-bezier(0.2, 0.9, 0.3, 1.2)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* 3D Perspective Keypad Deck */
+    .keypad-3d-deck {
+      perspective: 950px;
+    }
+    .keypad-3d-grid {
+      transform: rotateX(4deg);
+      transform-style: preserve-3d;
+      box-shadow:
+        inset 0 1.5px 0 rgba(57, 255, 20, 0.16),
+        0 10px 0 #030403,
+        0 20px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 3D Spherical Ball Key Physics */
+    .keycap-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: translate3d(0, 0, 10px) rotateX(0deg) rotateY(0deg) scale(1);
+      transition: transform 90ms cubic-bezier(0.2, 0.9, 0.3, 1.25), box-shadow 90ms ease-out;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes sphereShake {
+      0%   { transform: translate3d(0, 4px, 4px) rotateX(-10deg) rotateY(10deg) scale(0.93, 1.05); }
+      22%  { transform: translate3d(-4px, -2px, 14px) rotateX(12deg) rotateY(-14deg) scale(1.06, 0.94); }
+      45%  { transform: translate3d(4px, 2px, 12px) rotateX(-8deg) rotateY(12deg) scale(0.96, 1.04); }
+      68%  { transform: translate3d(-2px, -1px, 11px) rotateX(6deg) rotateY(-6deg) scale(1.02, 0.98); }
+      100% { transform: translate3d(0, 0, 10px) rotateX(0deg) rotateY(0deg) scale(1); }
+    }
+    .is-shaking {
+      animation: sphereShake 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .keycap-num {
+      background: radial-gradient(circle at 32% 26%, #2F4032 0%, #131A14 48%, #040605 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(128, 255, 102, 0.22),
+        inset -4px -6px 12px rgba(0, 0, 0, 0.85),
+        0 8px 14px rgba(0, 0, 0, 0.78),
+        0 0 12px rgba(57, 255, 20, 0.08);
+    }
+    .keycap-num:active,
+    .keycap-num.is-pressed {
+      transform: translate3d(0, 4px, 4px) scale(0.94);
+      box-shadow:
+        inset 0 2px 6px rgba(57, 255, 20, 0.35),
+        inset -2px -3px 8px rgba(0, 0, 0, 0.9),
+        0 3px 6px rgba(57, 255, 20, 0.22);
+    }
+
+    .keycap-fn {
+      background: radial-gradient(circle at 32% 26%, #3A4A3D 0%, #1B241D 52%, #070A08 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(232, 255, 228, 0.20),
+        inset -4px -6px 12px rgba(0, 0, 0, 0.82),
+        0 8px 14px rgba(0, 0, 0, 0.72);
+    }
+    .keycap-fn:active,
+    .keycap-fn.is-pressed {
+      transform: translate3d(0, 4px, 4px) scale(0.94);
+      box-shadow:
+        inset 0 2px 5px rgba(232, 255, 228, 0.25),
+        0 3px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .keycap-op {
+      background: radial-gradient(circle at 32% 26%, #7BFF5C 0%, #24D613 48%, #0A4D04 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.45),
+        inset -4px -6px 12px rgba(3, 24, 0, 0.65),
+        0 8px 18px rgba(36, 214, 19, 0.34);
+    }
+    .keycap-op:active,
+    .keycap-op.is-pressed,
+    .keycap-op.is-active-op {
+      transform: translate3d(0, 4px, 4px) scale(0.94);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.35),
+        0 3px 10px rgba(57, 255, 20, 0.42);
+    }
+
+    .keycap-eq {
+      background: radial-gradient(circle at 32% 26%, #B4FFA3 0%, #39FF14 48%, #107A00 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.6),
+        inset -4px -6px 12px rgba(4, 26, 0, 0.55),
+        0 10px 24px rgba(57, 255, 20, 0.46);
+    }
+    .keycap-eq:active,
+    .keycap-eq.is-pressed {
+      transform: translate3d(0, 4px, 4px) scale(0.94);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        0 4px 12px rgba(57, 255, 20, 0.52);
+    }
+
+    /* Bold 3D Extruded Neon Green Numbers */
+    .num-3d {
+      text-shadow:
+        0 -1px 0 rgba(57, 255, 20, 0.55),
+        0 1px 0 #070D08,
+        0 2px 0 #030604,
+        0 3px 0 #000000,
+        0 5px 10px rgba(57, 255, 20, 0.28);
+    }
+
+    .num-3d-display {
+      text-shadow:
+        0 0 16px rgba(57, 255, 20, 0.38),
+        0 1px 0 #0D290A,
+        0 2px 0 #071705,
+        0 3px 0 #030B02,
+        0 4px 0 #000000,
+        0 8px 16px rgba(0, 0, 0, 0.8);
+    }
+
+    .num-3d-on-color {
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Deeply Recessed 3D Display Well */
+    .display-well {
+      box-shadow:
+        inset 0 6px 16px rgba(0, 0, 0, 0.82),
+        inset 0 2px 4px rgba(0, 0, 0, 0.65),
+        inset 0 -1px 0 rgba(57, 255, 20, 0.18),
+        0 1px 0 rgba(34, 48, 36, 0.85);
+    }
+
+    /* Springy Result Pop */
+    @keyframes resultPop {
+      0% { transform: scale(0.95); }
+      55% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .animate-result-pop {
+      animation: resultPop 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    /* History Drawer Slide */
+    .drawer-backdrop {
+      transition: opacity 220ms ease-out;
+    }
+    .drawer-sheet {
+      transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .drawer-closed .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .drawer-closed .drawer-sheet {
+      transform: translateY(100%);
+    }
+    .drawer-open .drawer-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-open .drawer-sheet {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between p-page-margin relative overflow-hidden">
+
+    <!-- Top Utility Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm pt-gutter-xs pb-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-dark-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-md text-dark-on-primary" aria-hidden="true">calculate</span>
+        </div>
+        <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">TactileCalc</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Sound Toggle -->
+        <button id="sound-toggle" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant shadow-sm active:translate-y-0.5 transition-transform duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="sound-icon" class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">volume_up</span>
+          <span id="sound-label" class="font-label text-label-sm" data-design-text-token="label-sm">Sound on</span>
+        </button>
+
+        <!-- History Drawer Trigger -->
+        <button id="history-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open calculation history" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant shadow-sm active:translate-y-0.5 transition-transform duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span id="history-badge" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm flex items-center justify-center" data-design-text-token="label-sm">3</span>
+        </button>
+
+        <!-- Settings Link -->
+        <a href="../settings/Settings.html" data-component-id="button-icon-settings" data-component-type="button" data-component-variant="icon" aria-label="Open settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant shadow-sm active:translate-y-0.5 transition-transform duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Recessed 3D Display Well -->
+    <main class="flex-1 flex flex-col justify-between gap-gutter-lg">
+      <section aria-label="Calculator display" class="display-well flex-1 bg-dark-surface-container rounded-xl border border-dark-outline-variant p-gutter-xl flex flex-col justify-between min-h-44">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button id="mini-history-pill" type="button" class="min-w-0 inline-flex items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">receipt_long</span>
+            <span id="last-calc-preview" class="font-mono text-mono-sm tabular-nums truncate" data-design-text-token="mono-sm">1,250 × 0.18 = 225</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="shake-mode-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-primary transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">vibration</span>
+              <span id="shake-mode-label" class="font-label text-label-sm" data-design-text-token="label-sm">Shake</span>
+            </button>
+            <a href="../gyro-tilt/GyroTilt.html" aria-label="Open gyroscope tilt mode" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-primary transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">screen_rotation</span>
+            </a>
+            <span id="op-indicator" class="font-label text-label-sm text-dark-primary uppercase tracking-wider opacity-0 transition-opacity" data-design-text-token="label-sm"></span>
+            <button id="backspace-btn" type="button" aria-label="Backspace" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface-container-high transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">backspace</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-gutter-xs pt-gutter-md overflow-hidden">
+          <div id="expression-display" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums min-h-6 text-right w-full overflow-x-auto whitespace-nowrap" data-design-text-token="mono-md">1,248 + 52</div>
+          <div id="main-display" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface tabular-nums num-3d-display text-right w-full overflow-x-auto whitespace-nowrap">1,300</div>
+        </div>
+      </section>
+
+      <!-- Sculpted 4x5 3D Keypad -->
+      <div class="keypad-3d-deck pb-gutter-sm">
+        <section aria-label="Calculator keypad" class="keypad-3d-grid bg-dark-surface-container-low rounded-xl border border-dark-outline-variant p-gutter-md grid grid-cols-4 gap-gutter-md">
+        <!-- Row 1: Utility + Divide -->
+        <button type="button" data-action="clear" class="keycap-3d keycap-fn bg-dark-surface-container-high text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span id="clear-label" class="font-headline text-label-lg num-3d" data-design-text-token="label-lg">AC</span>
+        </button>
+        <button type="button" data-action="sign" class="keycap-3d keycap-fn bg-dark-surface-container-high text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-headline text-label-lg num-3d" data-design-text-token="label-lg">±</span>
+        </button>
+        <button type="button" data-action="percent" class="keycap-3d keycap-fn bg-dark-surface-container-high text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-headline text-label-lg num-3d" data-design-text-token="label-lg">%</span>
+        </button>
+        <button type="button" data-op="/" class="keycap-3d keycap-op bg-dark-secondary-container text-dark-on-secondary-container rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-headline text-headline-lg" data-design-text-token="headline-lg">÷</span>
+        </button>
+
+        <!-- Row 2: 7 8 9 × -->
+        <button type="button" data-digit="7" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">7</span>
+        </button>
+        <button type="button" data-digit="8" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">8</span>
+        </button>
+        <button type="button" data-digit="9" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">9</span>
+        </button>
+        <button type="button" data-op="*" class="keycap-3d keycap-op bg-dark-secondary-container text-dark-on-secondary-container rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-headline text-headline-lg" data-design-text-token="headline-lg">×</span>
+        </button>
+
+        <!-- Row 3: 4 5 6 − -->
+        <button type="button" data-digit="4" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">4</span>
+        </button>
+        <button type="button" data-digit="5" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">5</span>
+        </button>
+        <button type="button" data-digit="6" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">6</span>
+        </button>
+        <button type="button" data-op="-" class="keycap-3d keycap-op bg-dark-secondary-container text-dark-on-secondary-container rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-headline text-headline-lg" data-design-text-token="headline-lg">−</span>
+        </button>
+
+        <!-- Row 4: 1 2 3 + -->
+        <button type="button" data-digit="1" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">1</span>
+        </button>
+        <button type="button" data-digit="2" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">2</span>
+        </button>
+        <button type="button" data-digit="3" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">3</span>
+        </button>
+        <button type="button" data-op="+" class="keycap-3d keycap-op bg-dark-secondary-container text-dark-on-secondary-container rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-headline text-headline-lg" data-design-text-token="headline-lg">+</span>
+        </button>
+
+        <!-- Row 5: 0 (span 2) . = -->
+        <button type="button" data-digit="0" class="col-span-2 keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg px-gutter-xl flex items-center justify-start">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">0</span>
+        </button>
+        <button type="button" data-action="decimal" class="keycap-3d keycap-num bg-dark-surface-container-lowest text-dark-on-surface rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">.</span>
+        </button>
+        <button type="button" data-action="equals" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="keycap-3d keycap-eq bg-dark-primary text-dark-on-primary rounded-full py-gutter-lg flex items-center justify-center">
+          <span class="font-headline text-headline-lg num-3d-on-color" data-design-text-token="headline-lg">=</span>
+        </button>
+        </section>
+      </div>
+    </main>
+
+    <!-- Slide-Up Calculation History Drawer -->
+    <div id="history-drawer-root" class="fixed inset-0 z-50 drawer-closed pointer-events-none" aria-hidden="true">
+      <div id="drawer-backdrop" class="drawer-backdrop fixed inset-0 bg-dark-on-surface/35"></div>
+      <div class="fixed inset-x-0 bottom-0 flex justify-center pointer-events-none">
+        <section role="dialog" aria-modal="true" aria-labelledby="history-drawer-title" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" class="drawer-sheet pointer-events-auto w-full max-w-md bg-dark-surface-container-lowest text-dark-on-surface rounded-t-xl border-t border-x border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col gap-gutter-md max-h-[72vh]">
+          <div class="w-10 h-1 rounded-full bg-dark-outline-variant mx-auto mb-gutter-xs"></div>
+
+          <header class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-dark-outline-variant">
+            <div>
+              <h2 id="history-drawer-title" class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Calculation history</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Tap any result to reuse it</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="clear-history-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-error font-label text-label-sm hover:bg-dark-surface-container-high transition-colors">
+                <span data-design-text-token="label-sm">Clear history</span>
+              </button>
+              <button id="history-close-btn" type="button" aria-label="Close history" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="overflow-y-auto flex-1 pr-gutter-xs">
+            <ul id="history-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-dark-outline-variant">
+              <!-- Populated by JS -->
+            </ul>
+            <div id="history-empty" class="hidden py-gutter-xl text-center">
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">No calculations yet — tap any key to begin.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // --- Web Audio Tactile Synthesizer ---
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTactileClick(kind) {
+        if (!soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        if (kind === 'equals') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.065);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        } else if (kind === 'op') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        } else if (kind === 'clear') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.05);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.032);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        }
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      // --- Calculator State ---
+      let currentInput = '1300';
+      let previousValue = null;
+      let pendingOp = null;
+      let shouldResetInput = true;
+      let lastExpression = '1,248 + 52';
+
+      const historyItems = [
+        { expr: '1,248 + 52', result: '1300' },
+        { expr: '1,250 × 0.18', result: '225' },
+        { expr: '960 ÷ 12', result: '80' }
+      ];
+
+      // --- DOM Refs ---
+      const mainDisplay = document.getElementById('main-display');
+      const exprDisplay = document.getElementById('expression-display');
+      const clearLabel = document.getElementById('clear-label');
+      const opIndicator = document.getElementById('op-indicator');
+      const soundToggle = document.getElementById('sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+      const historyBadge = document.getElementById('history-badge');
+      const lastCalcPreview = document.getElementById('last-calc-preview');
+      const historyDrawerRoot = document.getElementById('history-drawer-root');
+      const historyOpenBtn = document.getElementById('history-open-btn');
+      const miniHistoryPill = document.getElementById('mini-history-pill');
+      const historyCloseBtn = document.getElementById('history-close-btn');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const clearHistoryBtn = document.getElementById('clear-history-btn');
+      const historyList = document.getElementById('history-list');
+      const historyEmpty = document.getElementById('history-empty');
+
+      const opSymbols = { '/': '÷', '*': '×', '-': '−', '+': '+' };
+
+      function formatNumber(valStr) {
+        if (valStr === 'Error') return 'Error';
+        const parts = String(valStr).split('.');
+        const intPart = parts[0];
+        const decPart = parts[1];
+        const num = Number(intPart);
+        const formattedInt = Number.isNaN(num)
+          ? intPart
+          : num.toLocaleString('en-US');
+        return decPart !== undefined ? `${formattedInt}.${decPart}` : formattedInt;
+      }
+
+      function triggerResultPop() {
+        mainDisplay.classList.remove('animate-result-pop');
+        void mainDisplay.offsetWidth;
+        mainDisplay.classList.add('animate-result-pop');
+      }
+
+      function updateDisplay() {
+        const formatted = formatNumber(currentInput);
+        mainDisplay.textContent = formatted;
+
+        if (formatted.length > 10) {
+          mainDisplay.classList.remove('text-display-lg-mobile');
+          mainDisplay.classList.add('text-display-md-mobile');
+        } else {
+          mainDisplay.classList.remove('text-display-md-mobile');
+          mainDisplay.classList.add('text-display-lg-mobile');
+        }
+
+        if (pendingOp && previousValue !== null) {
+          exprDisplay.textContent = `${formatNumber(previousValue)} ${opSymbols[pendingOp]}`;
+          opIndicator.textContent = opSymbols[pendingOp];
+          opIndicator.classList.remove('opacity-0');
+        } else {
+          exprDisplay.textContent = lastExpression;
+          opIndicator.classList.add('opacity-0');
+        }
+
+        clearLabel.textContent = (currentInput !== '0' && !shouldResetInput) ? 'C' : 'AC';
+
+        document.querySelectorAll('[data-op]').forEach(btn => {
+          btn.classList.toggle('is-active-op', btn.dataset.op === pendingOp && shouldResetInput);
+        });
+      }
+
+      function renderHistory() {
+        historyBadge.textContent = String(historyItems.length);
+        if (historyItems.length === 0) {
+          historyList.innerHTML = '';
+          historyEmpty.classList.remove('hidden');
+          lastCalcPreview.textContent = 'No history yet';
+          return;
+        }
+
+        historyEmpty.classList.add('hidden');
+        const top = historyItems[0];
+        lastCalcPreview.textContent = `${top.expr} = ${formatNumber(top.result)}`;
+
+        historyList.innerHTML = historyItems.map((item, idx) => `
+          <li>
+            <button
+              type="button"
+              data-history-idx="${idx}"
+              class="w-full py-gutter-md px-gutter-sm flex flex-col items-end gap-gutter-xs hover:bg-dark-surface-container-low rounded transition-colors text-right"
+            >
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${item.expr}</span>
+              <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">${formatNumber(item.result)}</span>
+            </button>
+          </li>
+        `).join('');
+      }
+
+      function compute(a, b, op) {
+        const x = parseFloat(a);
+        const y = parseFloat(b);
+        if (Number.isNaN(x) || Number.isNaN(y)) return 'Error';
+        let res;
+        switch (op) {
+          case '+': res = x + y; break;
+          case '-': res = x - y; break;
+          case '*': res = x * y; break;
+          case '/': res = y === 0 ? 'Error' : x / y; break;
+          default: return b;
+        }
+        if (res === 'Error' || !Number.isFinite(res)) return 'Error';
+        return String(parseFloat(res.toPrecision(10)));
+      }
+
+      function handleDigit(d) {
+        playTactileClick('digit');
+        if (currentInput === 'Error' || shouldResetInput) {
+          currentInput = d;
+          shouldResetInput = false;
+        } else {
+          if (currentInput.replace('-', '').length >= 12) return;
+          currentInput = currentInput === '0' ? d : currentInput + d;
+        }
+        updateDisplay();
+      }
+
+      function handleDecimal() {
+        playTactileClick('digit');
+        if (currentInput === 'Error' || shouldResetInput) {
+          currentInput = '0.';
+          shouldResetInput = false;
+        } else if (!currentInput.includes('.')) {
+          currentInput += '.';
+        }
+        updateDisplay();
+      }
+
+      function handleOperator(op) {
+        playTactileClick('op');
+        if (currentInput === 'Error') return;
+        if (pendingOp && !shouldResetInput) {
+          const result = compute(previousValue, currentInput, pendingOp);
+          currentInput = result;
+          previousValue = result === 'Error' ? null : result;
+        } else {
+          previousValue = currentInput;
+        }
+        pendingOp = op;
+        shouldResetInput = true;
+        updateDisplay();
+      }
+
+      function handleEquals() {
+        playTactileClick('equals');
+        if (!pendingOp || previousValue === null || currentInput === 'Error') return;
+        const expr = `${formatNumber(previousValue)} ${opSymbols[pendingOp]} ${formatNumber(currentInput)}`;
+        const result = compute(previousValue, currentInput, pendingOp);
+        lastExpression = expr;
+        currentInput = result;
+        if (result !== 'Error') {
+          historyItems.unshift({ expr, result });
+          if (historyItems.length > 25) historyItems.pop();
+          renderHistory();
+        }
+        previousValue = null;
+        pendingOp = null;
+        shouldResetInput = true;
+        updateDisplay();
+        triggerResultPop();
+      }
+
+      function handleClear() {
+        playTactileClick('clear');
+        if (currentInput !== '0' && !shouldResetInput) {
+          currentInput = '0';
+        } else {
+          currentInput = '0';
+          previousValue = null;
+          pendingOp = null;
+          lastExpression = '0';
+        }
+        shouldResetInput = false;
+        updateDisplay();
+      }
+
+      function handleSign() {
+        playTactileClick('op');
+        if (currentInput === '0' || currentInput === 'Error') return;
+        currentInput = currentInput.startsWith('-') ? currentInput.slice(1) : '-' + currentInput;
+        updateDisplay();
+      }
+
+      function handlePercent() {
+        playTactileClick('op');
+        if (currentInput === 'Error') return;
+        const val = parseFloat(currentInput) / 100;
+        currentInput = String(parseFloat(val.toPrecision(10)));
+        updateDisplay();
+      }
+
+      // --- Keypad Listeners ---
+      document.querySelectorAll('[data-digit]').forEach(btn => {
+        btn.addEventListener('click', () => handleDigit(btn.dataset.digit));
+      });
+      document.querySelectorAll('[data-op]').forEach(btn => {
+        btn.addEventListener('click', () => handleOperator(btn.dataset.op));
+      });
+      document.querySelector('[data-action="decimal"]').addEventListener('click', handleDecimal);
+      document.querySelector('[data-action="equals"]').addEventListener('click', handleEquals);
+      document.querySelector('[data-action="clear"]').addEventListener('click', handleClear);
+      document.querySelector('[data-action="sign"]').addEventListener('click', handleSign);
+      document.querySelector('[data-action="percent"]').addEventListener('click', handlePercent);
+
+      // --- Sound Toggle ---
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        soundIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
+        soundLabel.textContent = soundEnabled ? 'Sound on' : 'Muted';
+        if (soundEnabled) playTactileClick('digit');
+      });
+
+      // --- History Drawer ---
+      function openDrawer() {
+        playTactileClick('op');
+        historyDrawerRoot.classList.remove('drawer-closed', 'pointer-events-none');
+        historyDrawerRoot.classList.add('drawer-open');
+        historyDrawerRoot.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        historyDrawerRoot.classList.remove('drawer-open');
+        historyDrawerRoot.classList.add('drawer-closed', 'pointer-events-none');
+        historyDrawerRoot.setAttribute('aria-hidden', 'true');
+      }
+
+      historyOpenBtn.addEventListener('click', openDrawer);
+      miniHistoryPill.addEventListener('click', openDrawer);
+      historyCloseBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      clearHistoryBtn.addEventListener('click', () => {
+        playTactileClick('clear');
+        historyItems.length = 0;
+        renderHistory();
+      });
+
+      historyList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-history-idx]');
+        if (!btn) return;
+        const item = historyItems[Number(btn.dataset.historyIdx)];
+        if (!item) return;
+        playTactileClick('equals');
+        currentInput = item.result;
+        lastExpression = item.expr;
+        pendingOp = null;
+        previousValue = null;
+        shouldResetInput = true;
+        updateDisplay();
+        triggerResultPop();
+        closeDrawer();
+      });
+
+      // --- Keyboard Support ---
+      window.addEventListener('keydown', (e) => {
+        if (e.key >= '0' && e.key <= '9') handleDigit(e.key);
+        else if (e.key === '.') handleDecimal();
+        else if (['+', '-', '*', '/'].includes(e.key)) handleOperator(e.key);
+        else if (e.key === 'Enter' || e.key === '=') handleEquals();
+        else if (e.key === 'Escape') {
+          if (historyDrawerRoot.classList.contains('drawer-open')) closeDrawer();
+          else handleClear();
+        } else if (e.key === 'Backspace') {
+          if (!shouldResetInput && currentInput.length > 1) {
+            currentInput = currentInput.slice(0, -1);
+          } else {
+            currentInput = '0';
+          }
+          updateDisplay();
+        }
+      });
+
+      // --- 3D Spherical Ball Touch-Shake & Interactive Shake Mode ---
+      let shakeMode = false;
+      let isPointerDown = false;
+      const shakeModeBtn = document.getElementById('shake-mode-btn');
+      const shakeModeLabel = document.getElementById('shake-mode-label');
+
+      function triggerSphereShake(el, intensity) {
+        el.classList.remove('is-shaking');
+        void el.offsetWidth;
+        el.classList.add('is-shaking');
+        if (intensity === 'wave') {
+          el.style.filter = 'brightness(1.18)';
+          setTimeout(() => { el.style.filter = ''; }, 240);
+        }
+      }
+
+      function shakeAllSpheres() {
+        allSpheres.forEach((ball, i) => {
+          setTimeout(() => {
+            triggerSphereShake(ball, 'wave');
+          }, i * 22);
+        });
+      }
+
+      shakeModeBtn.addEventListener('click', () => {
+        shakeMode = !shakeMode;
+        shakeModeBtn.setAttribute('aria-pressed', String(shakeMode));
+        shakeModeBtn.classList.toggle('bg-dark-primary', shakeMode);
+        shakeModeBtn.classList.toggle('text-dark-on-primary', shakeMode);
+        shakeModeBtn.classList.toggle('border-dark-primary', shakeMode);
+        shakeModeBtn.classList.toggle('bg-dark-surface-container-high', !shakeMode);
+        shakeModeBtn.classList.toggle('text-dark-on-surface-variant', !shakeMode);
+        shakeModeBtn.classList.toggle('border-dark-outline-variant', !shakeMode);
+        shakeModeLabel.textContent = shakeMode ? 'Shaking' : 'Shake';
+        playTactileClick(shakeMode ? 'equals' : 'clear');
+        if (shakeMode) shakeAllSpheres();
+      });
+
+      window.addEventListener('pointerdown', () => { isPointerDown = true; });
+      window.addEventListener('pointerup', () => { isPointerDown = false; });
+
+      document.getElementById('backspace-btn').addEventListener('click', () => {
+        playTactileClick('clear');
+        if (!shouldResetInput && currentInput.length > 1) {
+          currentInput = currentInput.slice(0, -1);
+        } else {
+          currentInput = '0';
+        }
+        updateDisplay();
+      });
+
+      const allSpheres = Array.from(document.querySelectorAll('.keycap-3d'));
+      allSpheres.forEach((ball, idx) => {
+        // Intercept click in Shake Mode so users can freely shake & bounce spheres without typing numbers
+        ball.addEventListener('click', (e) => {
+          if (shakeMode) {
+            e.stopImmediatePropagation();
+            triggerSphereShake(ball, 'wave');
+            allSpheres.forEach((other, j) => {
+              const dist = Math.abs(idx - j);
+              if (other !== ball && dist <= 4) {
+                setTimeout(() => triggerSphereShake(other), dist * 28);
+              }
+            });
+            playTactileClick('digit');
+          }
+        }, true);
+
+        ball.addEventListener('pointerdown', () => {
+          triggerSphereShake(ball);
+          if (!shakeMode && ball.dataset.action === 'equals') {
+            allSpheres.forEach((other, j) => {
+              if (other !== ball) {
+                setTimeout(() => triggerSphereShake(other), Math.abs(idx - j) * 18);
+              }
+            });
+          }
+        });
+
+        ball.addEventListener('pointerenter', () => {
+          if (shakeMode && isPointerDown) {
+            triggerSphereShake(ball, 'wave');
+            playTactileClick('digit');
+          }
+        });
+
+        ball.addEventListener('pointermove', (e) => {
+          const rect = ball.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          const tiltScale = shakeMode ? 22 : 14;
+          const rx = (-ny * tiltScale).toFixed(1);
+          const ry = (nx * tiltScale).toFixed(1);
+          ball.style.transform = `translate3d(0, -3px, 16px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.04)`;
+        });
+
+        ball.addEventListener('pointerleave', () => {
+          ball.style.transform = '';
+        });
+      });
+
+      // Init
+      renderHistory();
+      updateDisplay();
+    })();
+  </script>
+
+
+</body></html>

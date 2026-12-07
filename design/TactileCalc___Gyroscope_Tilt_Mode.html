@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TactileCalc — Gyroscope Tilt Mode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="271d04382ebb9f39===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#39FF14',
+        'dark-on-primary': '#041A00',
+        'dark-primary-container': '#24D613',
+        'dark-on-primary-container': '#021200',
+        'dark-secondary': '#24D613',
+        'dark-on-secondary': '#031400',
+        'dark-secondary-container': '#1FA811',
+        'dark-on-secondary-container': '#020F00',
+        'dark-tertiary': '#80FF66',
+        'dark-on-tertiary': '#041A00',
+        'dark-error': '#FF5468',
+        'dark-on-error': '#260006',
+        'dark-background': '#060807',
+        'dark-on-background': '#E8FFE4',
+        'dark-surface': '#060807',
+        'dark-surface-dim': '#030403',
+        'dark-surface-bright': '#1D261E',
+        'dark-surface-container-lowest': '#040504',
+        'dark-surface-container-low': '#0B0F0C',
+        'dark-surface-container': '#101612',
+        'dark-surface-container-high': '#17201A',
+        'dark-surface-container-highest': '#202B23',
+        'dark-on-surface': '#E8FFE4',
+        'dark-surface-variant': '#1D261E',
+        'dark-on-surface-variant': '#94B890',
+        'dark-outline': '#6E8F6B',
+        'dark-outline-variant': '#223024',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'key-press': '60ms',
+        'result-pop': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'result-pop': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'result-pop': 'cubic-bezier(0.2, 0.9, 0.3, 1.2)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .gyro-stage {
+      perspective: 900px;
+      box-shadow:
+        inset 0 6px 18px rgba(0, 0, 0, 0.85),
+        inset 0 2px 4px rgba(0, 0, 0, 0.65),
+        inset 0 -1px 0 rgba(57, 255, 20, 0.2);
+    }
+
+    .gyro-plate {
+      transform-style: preserve-3d;
+      transition: transform 90ms ease-out;
+    }
+
+    .sphere-orb {
+      transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sphere-dark {
+      background: radial-gradient(circle at 32% 26%, #2F4032 0%, #131A14 48%, #040605 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(128, 255, 102, 0.22),
+        inset -4px -6px 12px rgba(0, 0, 0, 0.85),
+        0 10px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .sphere-op {
+      background: radial-gradient(circle at 32% 26%, #7BFF5C 0%, #24D613 48%, #0A4D04 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.45),
+        inset -4px -6px 12px rgba(3, 24, 0, 0.65),
+        0 10px 20px rgba(36, 214, 19, 0.36);
+    }
+
+    .sphere-eq {
+      background: radial-gradient(circle at 32% 26%, #B4FFA3 0%, #39FF14 48%, #107A00 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.6),
+        inset -4px -6px 12px rgba(4, 26, 0, 0.55),
+        0 12px 26px rgba(57, 255, 20, 0.48);
+    }
+
+    .num-3d {
+      text-shadow:
+        0 -1px 0 rgba(57, 255, 20, 0.55),
+        0 1px 0 #070D08,
+        0 2px 0 #030604,
+        0 4px 8px rgba(57, 255, 20, 0.28);
+    }
+
+    .num-3d-on-color {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between gap-gutter-lg p-page-margin pb-gutter-xl">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../calculator/Calculator.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to calculator" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant shadow-sm active:translate-y-0.5 transition-transform duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Gyroscope tilt</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">3D motion &amp; gravity physics</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="calibrate-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-primary border border-dark-outline-variant font-label text-label-sm hover:bg-dark-surface-container-high transition-colors">
+          <span data-design-text-token="label-sm">Calibrate</span>
+        </button>
+        <a href="../settings/Settings.html" data-component-id="button-icon-settings" data-component-type="button" data-component-variant="icon" aria-label="Open settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant shadow-sm active:translate-y-0.5 transition-transform duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Interactive 3D Gyroscope Arena -->
+      <section aria-label="Interactive gyroscope tilt stage" class="flex flex-col gap-gutter-sm">
+        <div id="gyro-stage" class="gyro-stage bg-dark-surface-container rounded-xl border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg relative overflow-hidden">
+          <!-- Telemetry Bar -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-dark-primary"></span>
+              <span id="gyro-status" class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Live tilt active</span>
+            </div>
+            <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">X: <strong id="pitch-val" class="text-dark-on-surface">6°</strong></span>
+              <span data-design-text-token="mono-sm">Y: <strong id="roll-val" class="text-dark-on-surface">-4°</strong></span>
+            </div>
+          </div>
+
+          <!-- 3D Tilting Sphere Cluster -->
+          <div id="gyro-plate" class="gyro-plate py-gutter-md flex flex-col items-center gap-gutter-md">
+            <div class="grid grid-cols-4 gap-gutter-md w-full">
+              <div class="sphere-orb sphere-dark aspect-square rounded-full flex items-center justify-center">
+                <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">7</span>
+              </div>
+              <div class="sphere-orb sphere-dark aspect-square rounded-full flex items-center justify-center">
+                <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">8</span>
+              </div>
+              <div class="sphere-orb sphere-dark aspect-square rounded-full flex items-center justify-center">
+                <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">9</span>
+              </div>
+              <div class="sphere-orb sphere-op aspect-square rounded-full flex items-center justify-center">
+                <span class="font-headline text-headline-lg text-dark-on-secondary-container" data-design-text-token="headline-lg">×</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-gutter-md w-full">
+              <div class="sphere-orb sphere-dark aspect-square rounded-full flex items-center justify-center">
+                <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">4</span>
+              </div>
+              <div class="sphere-orb sphere-dark aspect-square rounded-full flex items-center justify-center">
+                <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">5</span>
+              </div>
+              <div class="sphere-orb sphere-dark aspect-square rounded-full flex items-center justify-center">
+                <span class="font-display text-display-md-mobile num-3d" data-design-text-token="display-md-mobile">6</span>
+              </div>
+              <div class="sphere-orb sphere-eq aspect-square rounded-full flex items-center justify-center">
+                <span class="font-headline text-headline-lg text-dark-on-primary num-3d-on-color" data-design-text-token="headline-lg">=</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Tilt Simulator Bar -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Drag stage or test:</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-sim="-18,8" class="sim-btn px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm hover:text-dark-primary">
+                <span data-design-text-token="label-sm">Left</span>
+              </button>
+              <button type="button" data-sim="0,0" class="sim-btn px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm hover:text-dark-primary">
+                <span data-design-text-token="label-sm">Flat</span>
+              </button>
+              <button type="button" data-sim="18,-8" class="sim-btn px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm hover:text-dark-primary">
+                <span data-design-text-token="label-sm">Right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Motion Controls -->
+      <section aria-label="Gyroscope controls" class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Motion settings</h2>
+
+        <ul data-component-id="list-with-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">screen_rotation</span>
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Enable gyroscope tilt</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Tilt keypad &amp; spheres with device</p>
+              </div>
+            </div>
+            <button id="gyro-enable-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle gyroscope tilt" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-dark-primary transition-colors p-0.5">
+              <span class="toggle-knob pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary shadow-sm transform translate-x-5 transition-transform"></span>
+            </button>
+          </li>
+
+          <li class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">speed</span>
+              <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Gravity sensitivity</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" data-sens="gentle" aria-pressed="false" class="sens-btn py-gutter-xs px-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-sm text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Gentle</span>
+              </button>
+              <button type="button" data-sens="balanced" aria-pressed="true" class="sens-btn py-gutter-xs px-gutter-sm rounded border-2 border-dark-primary bg-dark-surface-container-low font-label text-label-sm text-dark-on-surface">
+                <span data-design-text-token="label-sm">Balanced</span>
+              </button>
+              <button type="button" data-sens="reactive" aria-pressed="false" class="sens-btn py-gutter-xs px-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-sm text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Reactive</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">flare</span>
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Specular light tracking</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Shift 3D sphere highlights on tilt</p>
+              </div>
+            </div>
+            <button id="light-track-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle specular light tracking" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-dark-primary transition-colors p-0.5">
+              <span class="toggle-knob pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary shadow-sm transform translate-x-5 transition-transform"></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Primary CTA -->
+    <footer class="pt-gutter-xs">
+      <a href="../calculator/Calculator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-headline text-label-lg flex items-center justify-center gap-gutter-sm shadow-lg active:translate-y-0.5 transition-transform duration-key-press ease-key-press">
+        <span class="num-3d-on-color" data-design-text-token="label-lg">Apply to calculator</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const gyroStage = document.getElementById('gyro-stage');
+      const gyroPlate = document.getElementById('gyro-plate');
+      const pitchVal = document.getElementById('pitch-val');
+      const rollVal = document.getElementById('roll-val');
+      const gyroStatus = document.getElementById('gyro-status');
+      const orbs = Array.from(document.querySelectorAll('.sphere-orb'));
+
+      let gyroEnabled = true;
+      let lightTracking = true;
+      let sensitivity = 1.0;
+
+      function applyTilt(rx, ry) {
+        if (!gyroEnabled) {
+          gyroPlate.style.transform = 'rotateX(0deg) rotateY(0deg)';
+          pitchVal.textContent = '0°';
+          rollVal.textContent = '0°';
+          return;
+        }
+        const scaledX = Math.max(-22, Math.min(22, rx * sensitivity));
+        const scaledY = Math.max(-22, Math.min(22, ry * sensitivity));
+
+        gyroPlate.style.transform = `rotateX(${scaledY.toFixed(1)}deg) rotateY(${scaledX.toFixed(1)}deg)`;
+        pitchVal.textContent = `${Math.round(scaledY)}°`;
+        rollVal.textContent = `${Math.round(scaledX)}°`;
+
+        orbs.forEach((orb, idx) => {
+          const shiftX = (scaledX * 0.45).toFixed(1);
+          const shiftY = (-scaledY * 0.45).toFixed(1);
+          const zLift = ((idx % 4) * 3 + 6);
+          orb.style.transform = `translate3d(${shiftX}px, ${shiftY}px, ${zLift}px)`;
+
+          if (lightTracking) {
+            const lx = Math.max(15, Math.min(65, 32 + scaledX * 1.1)).toFixed(0);
+            const ly = Math.max(12, Math.min(60, 26 - scaledY * 1.1)).toFixed(0);
+            if (orb.classList.contains('sphere-dark')) {
+              orb.style.background = `radial-gradient(circle at ${lx}% ${ly}%, #2F4032 0%, #131A14 48%, #040605 100%)`;
+            } else if (orb.classList.contains('sphere-op')) {
+              orb.style.background = `radial-gradient(circle at ${lx}% ${ly}%, #7BFF5C 0%, #24D613 48%, #0A4D04 100%)`;
+            } else if (orb.classList.contains('sphere-eq')) {
+              orb.style.background = `radial-gradient(circle at ${lx}% ${ly}%, #B4FFA3 0%, #39FF14 48%, #107A00 100%)`;
+            }
+          }
+        });
+      }
+
+      // Pointer drag tilt on desktop & mobile
+      gyroStage.addEventListener('pointermove', (e) => {
+        const rect = gyroStage.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 36;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * -30;
+        applyTilt(nx, ny);
+      });
+
+      gyroStage.addEventListener('pointerleave', () => {
+        applyTilt(6, -4);
+      });
+
+      // Real DeviceOrientation support
+      if (window.DeviceOrientationEvent) {
+        window.addEventListener('deviceorientation', (e) => {
+          if (e.gamma !== null && e.beta !== null) {
+            applyTilt(e.gamma * 0.6, (e.beta - 45) * 0.5);
+          }
+        });
+      }
+
+      // Quick simulator buttons
+      document.querySelectorAll('.sim-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [x, y] = btn.dataset.sim.split(',').map(Number);
+          applyTilt(x, y);
+        });
+      });
+
+      // Calibrate button
+      document.getElementById('calibrate-btn').addEventListener('click', () => {
+        applyTilt(0, 0);
+        gyroStatus.textContent = 'Calibrated';
+        setTimeout(() => {
+          gyroStatus.textContent = gyroEnabled ? 'Live tilt active' : 'Tilt paused';
+        }, 1200);
+      });
+
+      // Sensitivity selector
+      document.querySelectorAll('.sens-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sens-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-dark-primary', active);
+            b.classList.toggle('bg-dark-surface-container-low', active);
+            b.classList.toggle('text-dark-on-surface', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-dark-outline-variant', !active);
+            b.classList.toggle('bg-dark-surface-container-lowest', !active);
+            b.classList.toggle('text-dark-on-surface-variant', !active);
+          });
+          const mode = btn.dataset.sens;
+          sensitivity = mode === 'gentle' ? 0.6 : mode === 'reactive' ? 1.5 : 1.0;
+        });
+      });
+
+      // Toggle switches
+      document.querySelectorAll('.toggle-switch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+          sw.classList.toggle('bg-dark-primary', next);
+          sw.classList.toggle('bg-dark-surface-container-high', !next);
+          const knob = sw.querySelector('.toggle-knob');
+          knob.classList.toggle('translate-x-5', next);
+          knob.classList.toggle('translate-x-0', !next);
+
+          if (sw.id === 'gyro-enable-toggle') {
+            gyroEnabled = next;
+            gyroStatus.textContent = gyroEnabled ? 'Live tilt active' : 'Tilt paused';
+            applyTilt(gyroEnabled ? 6 : 0, gyroEnabled ? -4 : 0);
+          } else if (sw.id === 'light-track-toggle') {
+            lightTracking = next;
+          }
+        });
+      });
+
+      applyTilt(-4, 6);
+    })();
+  </script>
+
+
+</body></html>
